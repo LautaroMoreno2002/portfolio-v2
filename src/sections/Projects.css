@@ -1,0 +1,232 @@
+/* --- Proyecto destacado --- */
+.featured {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2.5rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background:
+    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+    linear-gradient(135deg, rgb(var(--accent-rgb) / 0.6), var(--border-color) 40%, rgb(var(--accent2-rgb) / 0.5)) border-box;
+  border-color: transparent;
+  box-shadow: 0 30px 60px -30px rgb(var(--accent-rgb) / 0.35);
+}
+
+.featured-media {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+  text-align: left;
+  align-self: center;
+}
+
+.browser-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+  box-shadow: 0 24px 50px -20px rgb(var(--shadow-color) / 0.55);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.browser-bar > span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.browser-bar > span:nth-child(2) {
+  background: #febc2e;
+}
+.browser-bar > span:nth-child(3) {
+  background: #28c840;
+}
+
+.browser-url {
+  flex: 1;
+  margin-left: 0.6rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  background: var(--bg-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browser-stack {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.browser-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.7s var(--ease-out), opacity 0.7s ease;
+}
+
+.browser-img.back {
+  opacity: 0;
+  transform: translateY(8%) scale(1.02);
+}
+
+/* Al pasar el mouse, se desliza la segunda captura */
+.featured-media:hover .browser-img.front {
+  opacity: 0;
+  transform: translateY(-6%) scale(1.02);
+}
+
+.featured-media:hover .browser-img.back {
+  opacity: 1;
+  transform: none;
+}
+
+.featured-zoom {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.featured-media:hover .featured-zoom,
+.featured-media:focus-visible .featured-zoom {
+  opacity: 1;
+  transform: none;
+}
+
+.featured-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.featured-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+}
+
+.chip--status {
+  color: #d97706;
+  background: rgb(245 158 11 / 0.12);
+  border-color: rgb(245 158 11 / 0.3);
+}
+
+.featured-title {
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+}
+
+.featured-summary {
+  margin-top: 0.9rem;
+  color: var(--text-secondary);
+  font-size: 0.97rem;
+  line-height: 1.7;
+}
+
+.featured-highlights {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.featured-highlights li {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.featured-highlights svg {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--accent-secondary);
+}
+
+.featured-tags {
+  list-style: none;
+  margin: 1.3rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.featured-actions .btn:hover {
+  transform: translateY(-2px);
+}
+
+.filters-row {
+  margin: 3.5rem 0 1.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* --- Grilla --- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .featured {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 1.1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}

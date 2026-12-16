@@ -1,20 +1,69 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="oscuro">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/icon/l.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lautaro E. Moreno</title>
-    <meta name="author" content="Lautaro Emmanuel Moreno">
-  <meta name="description" content="Portfolio de Lautaro Moreno, un estudiante de Sistemas que le encanta la programación Front-End.">
-  <meta name="keywords" content="Frontend, Front-End, Programador, Desarrollador, Desarrollador web, Estudiante, Sistemas, IT">
-  <meta name="robots" content="index, nofollow">
-  
-  <meta name="og:title" content="Portfolio de Lautaro E. Moreno">
-  <meta property="og:description" content="Portfolio de Lautaro Moreno, un estudiante de Sistemas que le encanta la programación Front-End.">
-  <meta property="og:url" content="https://lautaro-moreno-portfolio.vercel.app">
+    <title>Lautaro E. Moreno — Analista Funcional & Desarrollador Fullstack</title>
+    <meta name="author" content="Lautaro Emmanuel Moreno" />
+    <meta
+      name="description"
+      content="Portfolio de Lautaro Moreno: Analista Funcional, desarrollador fullstack (React, TypeScript, Node, Java) y QA. Proyectos, experiencia y contacto."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0b0f17" />
+    <link rel="icon" href="/icon/l.png" />
+    <link rel="apple-touch-icon" href="/icon/l.png" />
+    <link rel="canonical" href="https://lautaro-emmanuel-moreno-portfolio.vercel.app/" />
+
+    <!-- Open Graph / redes sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Lautaro E. Moreno — Portfolio" />
+    <meta
+      property="og:description"
+      content="Analista Funcional, desarrollador fullstack y QA. Mirá mis proyectos y experiencia."
+    />
+    <meta property="og:url" content="https://lautaro-emmanuel-moreno-portfolio.vercel.app/" />
+    <meta property="og:image" content="https://lautaro-emmanuel-moreno-portfolio.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lautaro E. Moreno — Portfolio" />
+    <meta name="twitter:image" content="https://lautaro-emmanuel-moreno-portfolio.vercel.app/og-image.png" />
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Aplica el tema guardado antes de pintar, para evitar el "flash" de colores -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("lem-theme");
+          if (!t && window.matchMedia("(prefers-color-scheme: light)").matches) t = "arena";
+          if (t) document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Lautaro Emmanuel Moreno",
+        "jobTitle": "Analista Funcional y Desarrollador Fullstack",
+        "url": "https://lautaro-emmanuel-moreno-portfolio.vercel.app/",
+        "sameAs": ["https://github.com/LautaroMoreno2002", "https://www.linkedin.com/in/lautaro-moreno/"],
+        "alumniOf": "Universidad Nacional de General Sarmiento"
+      }
+    </script>
   </head>
   <body>
+    <noscript>Este sitio necesita JavaScript para funcionar.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

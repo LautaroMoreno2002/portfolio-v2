@@ -1,121 +1,83 @@
-// src/components/ThemeSwitcher.tsx
-import { useState } from "react";
-import { useTheme } from "./useTheme"; // Importamos el hook
-import React from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { FiCheck } from "react-icons/fi";
+import { useTheme } from "../theme/ThemeContext";
 
-export const ThemeSwitcher: React.FC = () => {
-  // Usamos el hook para obtener la lógica y el estado
-  const { activeTheme, handleThemeChange, themes, themeIcons } = useTheme();
+/** Selector de tema de escritorio (en mobile está dentro del menú). */
+export default function ThemeSwitcher() {
+  const { theme, setTheme, themes } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
-  const selectTheme = (themeName: string) => {
-    handleThemeChange(themeName);
-    setIsOpen(false);
-  };
+  // Cerrar al hacer clic afuera o con Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setIsOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
+
+  const Icon = theme.icon;
 
   return (
-    <>
-      {/* Estilos específicos para el componente de escritorio */}
-      <style>{`
-                .theme-switcher-desktop {
-                    position: relative;
-                }
-                .theme-switcher-button {
-                    width: 40px;
-                    height: 40px;
-                    background-color: var(--card-bg);
-                    color: var(--text-secondary);
-                    border-radius: 50%;
-                    border: 1px solid var(--border-color);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    cursor: pointer;
-                    transition: all 0.3s ease;
-                }
-                .theme-switcher-button:hover {
-                    color: var(--accent-primary);
-                    border-color: var(--accent-primary);
-                    transform: scale(1.1) rotate(15deg);
-                }
-                .theme-switcher-button svg {
-                    font-size: 20px;
-                }
-                .theme-options {
-                    position: absolute;
-                    top: 55px; /* Debajo del botón */
-                    right: 0;
-                    background-color: var(--card-bg);
-                    border: 1px solid var(--border-color);
-                    border-radius: 12px;
-                    padding: 0.5rem;
-                    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-                    display: flex;
-                    flex-direction: column;
-                    gap: 0.5rem;
-                    opacity: 0;
-                    transform: translateY(10px);
-                    transition: opacity 0.3s ease, transform 0.3s ease;
-                    pointer-events: none;
-                    z-index: 1100;
-                }
-                .theme-options.open {
-                    opacity: 1;
-                    transform: translateY(0);
-                    pointer-events: auto;
-                }
-                .theme-option-button {
-                    background: none;
-                    border: none;
-                    color: var(--text-secondary);
-                    display: flex;
-                    align-items: center;
-                    gap: 0.75rem;
-                    padding: 0.75rem 1rem;
-                    border-radius: 8px;
-                    cursor: pointer;
-                    font-size: 1rem;
-                    text-align: left;
-                    transition: background-color 0.2s ease, color 0.2s ease;
-                }
-                .theme-option-button:hover {
-                    background-color: var(--bg-color);
-                    color: var(--text-primary);
-                }
-                .theme-option-button.active {
-                    color: var(--accent-primary);
-                    font-weight: 600;
-                }
-                .theme-option-button svg {
-                    font-size: 18px;
-                }
-            `}</style>
+    <div className="theme-switcher" ref={ref}>
+      <button
+        className="theme-switcher-button"
+        onClick={() => setIsOpen((o) => !o)}
+        aria-label={`Tema actual: ${theme.label}. Cambiar tema`}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={theme.id}
+            initial={{ rotate: -90, scale: 0.4, opacity: 0 }}
+            animate={{ rotate: 0, scale: 1, opacity: 1 }}
+            exit={{ rotate: 90, scale: 0.4, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            style={{ display: "flex" }}
+          >
+            <Icon />
+          </motion.span>
+        </AnimatePresence>
+      </button>
 
-      <div className="theme-switcher-desktop">
-        <button
-          className="theme-switcher-button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Seleccionar tema"
-        >
-          {React.createElement(themeIcons[activeTheme as keyof typeof themeIcons])}
-        </button>
-        <div className={`theme-options ${isOpen ? "open" : ""}`}>
-          {Object.keys(themes).map((themeName) => (
-            <button
-              key={themeName}
-              className={`theme-option-button ${
-                activeTheme === themeName ? "active" : ""
-              }`}
-              onClick={() => selectTheme(themeName)}
-            >
-              {React.createElement(themeIcons[themeName as keyof typeof themeIcons])}
-              <span>{themeName}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="theme-options"
+            role="menu"
+            initial={{ opacity: 0, y: 8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ duration: 0.18 }}
+          >
+            {themes.map((t) => (
+              <button
+                key={t.id}
+                role="menuitemradio"
+                aria-checked={theme.id === t.id}
+                className={`theme-option-button ${theme.id === t.id ? "active" : ""}`}
+                onClick={() => {
+                  setTheme(t.id);
+                  setIsOpen(false);
+                }}
+              >
+                <t.icon />
+                <span>{t.label}</span>
+                {theme.id === t.id && <FiCheck className="theme-check" />}
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
-};
-
-export default ThemeSwitcher;
+}

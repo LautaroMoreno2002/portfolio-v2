@@ -1,32 +1,51 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import './index.css';
-import Header from './components/Header';
-import ProjectsSection from './pages/ProjectsSection';
-import Home from './pages/Home';
-import { Skills } from './pages/Skills';
-// import { AboutMe } from './pages/AboutMe';
-import { ContactMe } from './pages/ContactMe';
+import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Hero from "./sections/Hero";
+import About from "./sections/About";
+import Experience from "./sections/Experience";
+import Projects from "./sections/Projects";
+import Skills from "./sections/Skills";
+import Contact from "./sections/Contact";
+import { NAV_ITEMS } from "./data/site";
 
-const App: React.FC = () => {
-  return (
-    // BrowserRouter envuelve toda la app para habilitar el enrutamiento
-    <BrowserRouter>
-      {/* El Navbar ahora está fuera de las rutas para que sea visible en todas las páginas */}
-      <Header />
-      
-      <main>
-        {/* Routes define el área donde el contenido de la página cambiará */}
-        <Routes>
-          {/* Cada Route mapea una URL (path) a un componente (element) */}
-          <Route path="/" element={<Home />} />
-          <Route path="/proyectos" element={<ProjectsSection />} />
-          <Route path="/conocimientos" element={<Skills />} />
-          {/* <Route path='/sobre-mi' element={<AboutMe />} /> */}
-          <Route path='/contacto' element={<ContactMe />} />
-        </Routes>
-      </main>
-    </BrowserRouter>
-  );
+/**
+ * La v3 es una single page con secciones. Para no romper los links de la v2
+ * (/proyectos, /conocimientos, /contacto…), si se entra por una de esas rutas
+ * se reemplaza la URL por el ancla y se scrollea a la sección.
+ */
+function useLegacyRoutes() {
+  useEffect(() => {
+    const path = window.location.pathname.replace(/\/$/, "") || "/";
+    if (path === "/") return;
+    const match = NAV_ITEMS.find((n) => n.legacyPath === path);
+    window.history.replaceState(null, "", match ? `/#${match.id}` : "/");
+    if (match) {
+      requestAnimationFrame(() => document.getElementById(match.id)?.scrollIntoView());
+    }
+  }, []);
 }
 
-export default App;
+export default function App() {
+  useLegacyRoutes();
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <a href="#contenido" className="skip-link">
+        Saltar al contenido
+      </a>
+      <div className="bg-grid" aria-hidden="true" />
+      <Header />
+      <main id="contenido">
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+    </MotionConfig>
+  );
+}

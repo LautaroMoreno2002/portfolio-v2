@@ -1,133 +1,146 @@
-import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { NAV_ITEMS } from "../data/site";
+import { useScrollSpy, useBodyScrollLock } from "../hooks";
+import { useTheme } from "../theme/ThemeContext";
+import ThemeSwitcher from "./ThemeSwitcher";
 import "./Header.css";
 
-// 1. Importaciones necesarias
-import ThemeSwitcher from "./ThemeSwitcher";
-import { useTheme } from "./useTheme";
-import React from "react";
+const SECTION_IDS = NAV_ITEMS.map((n) => n.id);
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // 2. Usamos el hook para acceder a la lógica del tema
-  const { activeTheme, handleThemeChange, themes, themeIcons } = useTheme();
+  const [scrolled, setScrolled] = useState(false);
+  const active = useScrollSpy(SECTION_IDS);
+  const { theme, setTheme, themes } = useTheme();
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+  // Barra de progreso de lectura
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
-  // Función para manejar el cambio de tema desde el menú móvil
-  const handleMobileThemeChange = (themeName: string) => {
-    handleThemeChange(themeName);
-    // Opcional: cierra el menú al seleccionar un tema
-    setIsMenuOpen(false);
-  };
+  useBodyScrollLock(isMenuOpen);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMenuOpen]);
+
+  // Cierra el menú mobile si se agranda la pantalla
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 901px)");
+    const onChange = () => mq.matches && setIsMenuOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   return (
-    <header className="header">
+    <header className={`header ${scrolled || isMenuOpen ? "header--scrolled" : ""}`}>
       <div className="header-container">
-        <NavLink to="/" className="logo-link">
-          <div className="logo">
+        <a href="#inicio" className="logo-link" aria-label="Ir al inicio" onClick={() => setIsMenuOpen(false)}>
+          <div className="logo" aria-hidden="true">
             <span className="l">L</span>
             <span className="e">E</span>
             <span className="m">M</span>
           </div>
-        </NavLink>
+        </a>
 
-        {/* 3. Contenedor para la navegación y el ThemeSwitcher en escritorio */}
         <div className="header-right-section">
-          <nav className="nav-desktop">
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
-            >
-              Inicio
-            </NavLink>
-            <NavLink
-              to="/proyectos"
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
-            >
-              Proyectos
-            </NavLink>
-            <NavLink
-              to="/conocimientos"
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
-            >
-              Skills
-            </NavLink>
-            <NavLink
-              to="/contacto"
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
-            >
-              Contacto
-            </NavLink>
+          <nav className="nav-desktop" aria-label="Secciones">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`nav-link ${active === item.id ? "active" : ""}`}
+                aria-current={active === item.id ? "true" : undefined}
+              >
+                {active === item.id && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="nav-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="nav-link-text">{item.label}</span>
+              </a>
+            ))}
           </nav>
 
-          {/* El componente ThemeSwitcher para escritorio */}
           <ThemeSwitcher />
-        </div>
 
-        <div className="menu-toggle" onClick={toggleMenu}>
-          {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          <button
+            className="menu-toggle"
+            onClick={() => setIsMenuOpen((o) => !o)}
+            aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
       </div>
 
-      {isMenuOpen && (
-        <nav className="nav-mobile">
-          <NavLink to="/" className="nav-link-mobile" onClick={toggleMenu}>
-            Inicio
-          </NavLink>
-          <NavLink
-            to="/proyectos"
-            className="nav-link-mobile"
-            onClick={toggleMenu}
-          >
-            Proyectos
-          </NavLink>
-          <NavLink
-            to="/conocimientos"
-            className="nav-link-mobile"
-            onClick={toggleMenu}
-          >
-            Skills
-          </NavLink>
-          <NavLink
-            to="/contacto"
-            className="nav-link-mobile"
-            onClick={toggleMenu}
-          >
-            Contacto
-          </NavLink>
+      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
 
-          {/* 4. Opciones de tema integradas en el menú móvil */}
-          <div className="mobile-theme-selector">
-            <span className="theme-selector-title">Temas</span>
-            <div className="theme-options-mobile">
-              {Object.keys(themes).map((themeName) => (
-                <button
-                  key={themeName}
-                  className={`theme-option-mobile ${
-                    activeTheme === themeName ? "active" : ""
-                  }`}
-                  onClick={() => handleMobileThemeChange(themeName)}
-                  aria-label={`Activar tema ${themeName}`}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.nav
+            id="mobile-menu"
+            className="nav-mobile"
+            aria-label="Secciones"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25 }}
+          >
+            <ul>
+              {NAV_ITEMS.map((item, i) => (
+                <motion.li
+                  key={item.id}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.04 * i + 0.05 }}
                 >
-                  {React.createElement(themeIcons[themeName as keyof typeof themeIcons])}
-                </button>
+                  <a
+                    href={`#${item.id}`}
+                    className={`nav-link-mobile ${active === item.id ? "active" : ""}`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <span className="nav-index">0{i + 1}.</span> {item.label}
+                  </a>
+                </motion.li>
               ))}
+            </ul>
+
+            <div className="mobile-theme-selector">
+              <span className="theme-selector-title">Tema</span>
+              <div className="theme-options-mobile">
+                {themes.map((t) => (
+                  <button
+                    key={t.id}
+                    className={`theme-option-mobile ${theme.id === t.id ? "active" : ""}`}
+                    onClick={() => setTheme(t.id)}
+                    aria-label={`Activar tema ${t.label}`}
+                    aria-pressed={theme.id === t.id}
+                  >
+                    <t.icon />
+                    <span>{t.label}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        </nav>
-      )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

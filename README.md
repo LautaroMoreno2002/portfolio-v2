@@ -1,69 +1,55 @@
-# React + TypeScript + Vite
+# Portfolio — Lautaro E. Moreno (v3)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio personal: una single page con secciones de inicio, sobre mí, experiencia, proyectos, skills y contacto.
 
-Currently, two official plugins are available:
+**Stack:** React 19 · TypeScript · Vite · Framer Motion · react-icons / lucide-react · Vercel
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Scripts
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # servidor de desarrollo
+npm run build    # build de producción (tsc + vite)
+npm run preview  # sirve el build
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Estructura
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── data/              # Todo el contenido editable
+│   ├── site.ts        # Datos personales, links, roles del hero, navegación
+│   ├── projects.ts    # Proyectos (el que tiene featured: true va destacado)
+│   ├── experience.ts  # Línea de tiempo de experiencia y formación
+│   └── skills.ts      # Tecnologías por categoría
+├── sections/          # Una sección de la página por archivo (Hero, About, …)
+├── components/        # Header, Footer, ProjectCard, ProjectModal, Reveal…
+├── hooks/             # Scroll spy, efecto de tipeo, spotlight, etc.
+├── theme/             # Contexto de temas (Oscuro, Pizarra, Arena, Neón)
+└── index.css          # Design tokens, temas y estilos globales
+```
+
+### Agregar un proyecto
+
+Sumá un objeto a `src/data/projects.ts`. Las capturas pueden ser URLs externas o archivos en `public/projects/`.
+La categoría (`Fullstack`, `Frontend`, `Backend`, `Desktop`) define en qué filtro aparece.
+
+### Temas
+
+Los colores de cada tema están en `src/index.css` bajo `[data-theme="..."]`. El tema elegido se guarda en
+`localStorage` y, si no hay ninguno guardado, se respeta la preferencia clara/oscura del sistema.
+
+## Novedades de la v3
+
+- Single page con navegación por anclas, scroll spy y barra de progreso. Las rutas de la v2
+  (`/proyectos`, `/conocimientos`, `/contacto`) redirigen a su sección.
+- Hero con efecto de tipeo, aurora animada y parallax con el mouse.
+- Secciones nuevas: Sobre mí con contadores animados y línea de tiempo de experiencia y formación.
+- Proyecto destacado (GOMAHOGAR), filtros por categoría y tarjetas con inclinación 3D.
+- Modal de proyecto con navegación por teclado (← → Esc), swipe en mobile, miniaturas y pantalla completa.
+- Skills con cinta infinita y filtros; los colores se adaptan a cada tema.
+- Formulario de contacto con validación en vivo, antispam (honeypot) y botón para copiar el email.
+- Temas persistentes y sin parpadeo al cargar; `prefers-reduced-motion` respetado.
+- SEO: Open Graph con imagen, Twitter card y datos estructurados (JSON-LD).
+- Se quitaron `axios`, `notiflix` y `react-router-dom`.

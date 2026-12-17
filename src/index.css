@@ -238,13 +238,14 @@ p {
   padding: 0 1.5rem;
 }
 
+/* Espacio entre secciones: ~110px en escritorio, ~70px en mobile (sumando arriba y abajo) */
 .section {
   position: relative;
-  padding: 6.5rem 0;
+  padding: clamp(2.25rem, 4vw, 3.5rem) 0;
 }
 
 .section-header {
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
   max-width: 680px;
 }
 
@@ -489,16 +490,13 @@ html[data-motion="reducir"] *::after {
 }
 
 @media (max-width: 768px) {
-  .section {
-    padding: 4.5rem 0;
-  }
   :root {
     --header-h: 64px;
   }
   .section-header {
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: 2.25rem;
+    margin-bottom: 2rem;
     text-align: center;
   }
   .section-eyebrow {
@@ -512,9 +510,6 @@ html[data-motion="reducir"] *::after {
 @media (max-width: 400px) {
   .container {
     padding: 0 1rem;
-  }
-  .section {
-    padding: 3.75rem 0;
   }
   .section-title {
     font-size: 1.75rem;

@@ -5,17 +5,21 @@ import { FiArrowUpRight, FiMaximize2 } from "react-icons/fi";
 import { FaGithub } from "react-icons/fa";
 import type { Project } from "../data/projects";
 import { handleSpotlightMove, useFinePointer } from "../hooks";
+import { revealOffset } from "./Reveal";
+import type { RevealFrom } from "./Reveal";
 import "./ProjectCard.css";
 
 interface ProjectCardProps {
   project: Project;
   onOpen: () => void;
+  /** Lateral desde el que entra al hacer scroll */
+  from?: RevealFrom;
 }
 
 const FALLBACK = "https://placehold.co/600x400/161b22/8b949e?text=Proyecto";
 
 const ProjectCard = memo(
-  forwardRef<HTMLElement, ProjectCardProps>(function ProjectCard({ project, onOpen }, ref) {
+  forwardRef<HTMLElement, ProjectCardProps>(function ProjectCard({ project, onOpen, from = "left" }, ref) {
     const { title, summary, imageUrls, tags, liveUrl, codeUrl, context, year } = project;
     const finePointer = useFinePointer();
 
@@ -42,10 +46,11 @@ const ProjectCard = memo(
       <motion.article
         ref={ref}
         layout
-        initial={{ opacity: 0, scale: 0.94, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.94 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, ...revealOffset(from, 90) }}
+        whileInView={{ opacity: 1, x: 0, y: 0 }}
+        viewport={{ once: true, amount: 0.2, margin: "0px 0px -40px 0px" }}
+        exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
+        transition={{ type: "spring", stiffness: 70, damping: 18, mass: 0.9 }}
         className="project-card spotlight"
         style={{ rotateX, rotateY, transformPerspective: 900 }}
         onMouseMove={onMove}

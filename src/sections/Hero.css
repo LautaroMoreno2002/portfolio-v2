@@ -3,7 +3,7 @@
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: calc(var(--header-h) + 3rem) 0 5rem;
+  padding: calc(var(--header-h) + 3rem) 0 4rem;
   overflow: hidden;
 }
 

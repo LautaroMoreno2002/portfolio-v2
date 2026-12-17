@@ -3,6 +3,7 @@ import { useRef } from "react";
 import type { IconType } from "react-icons";
 import { FiAward, FiBookOpen, FiBriefcase, FiStar } from "react-icons/fi";
 import Reveal from "../components/Reveal";
+import type { RevealFrom } from "../components/Reveal";
 import { timeline } from "../data/experience";
 import type { TimelineItem, TimelineKind } from "../data/experience";
 import "./Experience.css";
@@ -14,7 +15,7 @@ const KIND_ICON: Record<TimelineKind, IconType> = {
   certificacion: FiAward,
 };
 
-function Timeline({ title, items }: { title: string; items: TimelineItem[] }) {
+function Timeline({ title, items, from }: { title: string; items: TimelineItem[]; from: RevealFrom }) {
   const ref = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -29,11 +30,18 @@ function Timeline({ title, items }: { title: string; items: TimelineItem[] }) {
         {items.map((it, i) => {
           const Icon = KIND_ICON[it.kind];
           return (
-            <Reveal as="li" key={it.title} delay={i * 0.05} className="timeline-item">
-              <span className={`timeline-dot ${it.current ? "is-current" : ""}`} aria-hidden="true">
+            <li key={it.title} className="timeline-item">
+              <motion.span
+                className={`timeline-dot ${it.current ? "is-current" : ""}`}
+                aria-hidden="true"
+                initial={{ scale: 0, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+                transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.15 }}
+              >
                 <Icon />
-              </span>
-              <div className="timeline-card">
+              </motion.span>
+              <Reveal from={from} delay={i === 0 ? 0.05 : 0} className="timeline-card">
                 <div className="timeline-meta">
                   {it.date && <span className="timeline-date">{it.date}</span>}
                   {it.current && <span className="timeline-now">Actual</span>}
@@ -50,8 +58,8 @@ function Timeline({ title, items }: { title: string; items: TimelineItem[] }) {
                     ))}
                   </ul>
                 )}
-              </div>
-            </Reveal>
+              </Reveal>
+            </li>
           );
         })}
       </ol>
@@ -75,8 +83,8 @@ export default function Experience() {
         </Reveal>
 
         <div className="timelines">
-          <Timeline title="Experiencia" items={work} />
-          <Timeline title="Formación" items={education} />
+          <Timeline title="Experiencia" items={work} from="left" />
+          <Timeline title="Formación" items={education} from="right" />
         </div>
       </div>
     </section>

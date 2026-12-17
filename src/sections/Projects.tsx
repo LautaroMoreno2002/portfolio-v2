@@ -16,7 +16,12 @@ function FeaturedProject({ project, onOpen }: { project: Project; onOpen: () => 
   return (
     <Reveal>
       <article className="featured spotlight" onMouseMove={handleSpotlightMove}>
-        <button className="featured-media" onClick={onOpen} aria-label={`Ver capturas de ${project.title}`}>
+        <motion.button
+          className="featured-media"
+          initial={{ opacity: 0, x: -90 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ type: "spring", stiffness: 70, damping: 18 }} onClick={onOpen} aria-label={`Ver capturas de ${project.title}`}>
           <div className="browser-frame">
             <div className="browser-bar" aria-hidden="true">
               <span />
@@ -37,9 +42,15 @@ function FeaturedProject({ project, onOpen }: { project: Project; onOpen: () => 
           <span className="featured-zoom">
             <FiMaximize2 /> Ver capturas
           </span>
-        </button>
+        </motion.button>
 
-        <div className="featured-body">
+        <motion.div
+          className="featured-body"
+          initial={{ opacity: 0, x: 90 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ type: "spring", stiffness: 70, damping: 18, delay: 0.1 }}
+        >
           <div className="featured-labels">
             <span className="featured-badge">★ Proyecto destacado</span>
             <span className="chip">{project.context}</span>
@@ -79,7 +90,7 @@ function FeaturedProject({ project, onOpen }: { project: Project; onOpen: () => 
               </a>
             )}
           </div>
-        </div>
+        </motion.div>
       </article>
     </Reveal>
   );
@@ -142,8 +153,13 @@ export default function Projects() {
 
         <motion.div layout className="projects-grid">
           <AnimatePresence mode="popLayout">
-            {rest.map((project) => (
-              <ProjectCard key={project.id} project={project} onOpen={() => setSelected(project)} />
+            {rest.map((project, i) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                from={i % 2 === 0 ? "left" : "right"}
+                onOpen={() => setSelected(project)}
+              />
             ))}
           </AnimatePresence>
         </motion.div>

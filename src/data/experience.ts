@@ -62,15 +62,15 @@ export const timeline: TimelineItem[] = [
     description: "Componente interactivo para visualizar las zonas de una obra mediante botones dinámicos.",
     tags: ["Angular", "WordPress"],
   },
-  {
-    kind: "logro",
-    title: "2° puesto — Torneo de Programación Argentino",
-    place: "Universidad Nacional de La Matanza",
-    date: "Ago 2024",
-    description:
-      "Representando a la UNGS, en equipo resolvimos ejercicios en Java durante 5 horas y quedamos 2° entre los equipos de la universidad.",
-    tags: ["Java", "Algoritmos", "Trabajo en equipo"],
-  },
+  // {
+  //   kind: "logro",
+  //   title: "2° puesto — Torneo de Programación Argentino",
+  //   place: "Universidad Nacional de La Matanza",
+  //   date: "Ago 2024",
+  //   description:
+  //     "Representando a la UNGS, en equipo resolvimos ejercicios en Java durante 5 horas y quedamos 2° entre los equipos de la universidad.",
+  //   tags: ["Java", "Algoritmos", "Trabajo en equipo"],
+  // },
   {
     kind: "certificacion",
     title: "Java Fullstack",

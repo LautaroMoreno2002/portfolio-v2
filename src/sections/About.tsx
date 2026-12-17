@@ -4,6 +4,7 @@ import { FiCode, FiCheckCircle, FiLayers } from "react-icons/fi";
 import Reveal from "../components/Reveal";
 import { handleSpotlightMove } from "../hooks";
 import { projects } from "../data/projects";
+import { timeline } from "../data/experience";
 import "./About.css";
 
 function Counter({ to, prefix = "", suffix = "" }: { to: number; prefix?: string; suffix?: string }) {
@@ -30,13 +31,14 @@ function Counter({ to, prefix = "", suffix = "" }: { to: number; prefix?: string
   );
 }
 
-const yearsStudying = new Date().getFullYear() - 2020;
+// Años como Analista Funcional (desde mayo de 2025), redondeado para abajo
+const yearsAsAnalyst = Math.max(1, Math.floor((Date.now() - new Date(2025, 4, 12).getTime()) / (365.25 * 24 * 3600 * 1000)));
 
 const stats = [
   { value: projects.length, prefix: "", suffix: "", label: "proyectos publicados" },
-  { value: yearsStudying, prefix: "+", suffix: "", label: "años de formación en sistemas" },
-  { value: 3300, prefix: "+", suffix: "", label: "artículos en el catálogo GOMAHOGAR" },
-  { value: 2, prefix: "", suffix: "°", label: "puesto UNGS en el TPA 2024" },
+  { value: yearsAsAnalyst, prefix: "+", suffix: "", label: yearsAsAnalyst === 1 ? "año como Analista Funcional" : "años como Analista Funcional" },
+  { value: timeline.filter((t) => t.kind === "certificacion").length, prefix: "", suffix: "", label: "certificaciones en desarrollo y QA" },
+  { value: 2, prefix: "", suffix: "°", label: "puesto UNGS en el Torneo de Programación 2024" },
 ];
 
 const pillars = [

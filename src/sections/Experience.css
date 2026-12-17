@@ -137,3 +137,34 @@
     gap: 3.5rem;
   }
 }
+
+@media (max-width: 520px) {
+  .timeline-heading {
+    padding-left: 0;
+    text-align: center;
+  }
+  .timeline-track {
+    left: 13px;
+  }
+  .timeline-item {
+    padding-left: 2.25rem;
+  }
+  .timeline-dot {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+    top: 1.15rem;
+  }
+  .timeline-card {
+    padding: 1rem 1.05rem;
+  }
+  .timeline-card:hover {
+    transform: none;
+  }
+  .timeline-card h4 {
+    font-size: 1rem;
+  }
+  .timeline-desc {
+    font-size: 0.9rem;
+  }
+}

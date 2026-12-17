@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiCheck } from "react-icons/fi";
 import { useTheme } from "../theme/ThemeContext";
+import ThemeSettings from "./ThemeSettings";
 
-/** Selector de tema de escritorio (en mobile está dentro del menú). */
+/** Botón + panel de personalización de escritorio (en mobile está dentro del menú). */
 export default function ThemeSwitcher() {
-  const { theme, setTheme, themes } = useTheme();
+  const { theme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -31,8 +31,8 @@ export default function ThemeSwitcher() {
       <button
         className="theme-switcher-button"
         onClick={() => setIsOpen((o) => !o)}
-        aria-label={`Tema actual: ${theme.label}. Cambiar tema`}
-        aria-haspopup="menu"
+        aria-label={`Personalizar apariencia (tema actual: ${theme.label})`}
+        aria-haspopup="dialog"
         aria-expanded={isOpen}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -52,29 +52,16 @@ export default function ThemeSwitcher() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="theme-options"
-            role="menu"
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
+            className="theme-panel"
+            role="dialog"
+            aria-label="Personalizar apariencia"
+            initial={{ opacity: 0, y: 8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18 }}
           >
-            {themes.map((t) => (
-              <button
-                key={t.id}
-                role="menuitemradio"
-                aria-checked={theme.id === t.id}
-                className={`theme-option-button ${theme.id === t.id ? "active" : ""}`}
-                onClick={() => {
-                  setTheme(t.id);
-                  setIsOpen(false);
-                }}
-              >
-                <t.icon />
-                <span>{t.label}</span>
-                {theme.id === t.id && <FiCheck className="theme-check" />}
-              </button>
-            ))}
+            <p className="theme-panel-title">Apariencia</p>
+            <ThemeSettings />
           </motion.div>
         )}
       </AnimatePresence>

@@ -46,7 +46,7 @@ function FeaturedProject({ project, onOpen }: { project: Project; onOpen: () => 
             {project.status && <span className="chip chip--status">{project.status}</span>}
           </div>
           <h3 className="featured-title">{project.title}</h3>
-          <p className="featured-summary">{project.description}</p>
+          <p className="featured-summary">{project.summary}</p>
 
           {project.highlights && (
             <ul className="featured-highlights">

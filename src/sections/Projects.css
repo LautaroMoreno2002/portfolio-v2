@@ -54,6 +54,7 @@
 
 .browser-url {
   flex: 1;
+  min-width: 0;
   margin-left: 0.6rem;
   padding: 0.2rem 0.7rem;
   border-radius: 6px;
@@ -208,12 +209,13 @@
   margin: 3.5rem 0 1.75rem;
   display: flex;
   justify-content: center;
+  min-width: 0;
 }
 
 /* --- Grilla --- */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.5rem;
 }
 
@@ -225,8 +227,26 @@
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 520px) {
+  .featured {
+    padding: 0.85rem 0.85rem 1.25rem;
+    gap: 1.4rem;
+  }
+  .featured-body {
+    padding: 0 0.35rem;
+  }
+  .featured-highlights li {
+    font-size: 0.88rem;
+  }
+  .featured-actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  .filters-row {
+    margin-top: 2.75rem;
+  }
   .projects-grid {
-    grid-template-columns: 1fr;
+    gap: 1.1rem;
   }
 }

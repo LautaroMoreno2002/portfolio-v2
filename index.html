@@ -43,9 +43,14 @@
     <script>
       (function () {
         try {
+          var d = document.documentElement;
           var t = localStorage.getItem("lem-theme");
-          if (!t && window.matchMedia("(prefers-color-scheme: light)").matches) t = "arena";
-          if (t) document.documentElement.setAttribute("data-theme", t);
+          if (!t && window.matchMedia("(prefers-color-scheme: light)").matches) t = "claro";
+          if (t) d.setAttribute("data-theme", t);
+          var m = localStorage.getItem("lem-motion");
+          if (m) d.setAttribute("data-motion", m);
+          var x = localStorage.getItem("lem-text");
+          if (x) d.setAttribute("data-text", x);
         } catch (e) {}
       })();
     </script>

@@ -26,7 +26,7 @@ src/
 ├── sections/          # Una sección de la página por archivo (Hero, About, …)
 ├── components/        # Header, Footer, ProjectCard, ProjectModal, Reveal…
 ├── hooks/             # Scroll spy, efecto de tipeo, spotlight, etc.
-├── theme/             # Contexto de temas (Oscuro, Pizarra, Arena, Neón)
+├── theme/             # Temas y preferencias (tema, tamaño de texto, animaciones)
 └── index.css          # Design tokens, temas y estilos globales
 ```
 
@@ -37,8 +37,10 @@ La categoría (`Fullstack`, `Frontend`, `Backend`, `Desktop`) define en qué fil
 
 ### Temas
 
-Los colores de cada tema están en `src/index.css` bajo `[data-theme="..."]`. El tema elegido se guarda en
-`localStorage` y, si no hay ninguno guardado, se respeta la preferencia clara/oscura del sistema.
+Hay 7 temas (5 oscuros y 2 claros) más dos ajustes: tamaño de texto (normal/grande) y reducir animaciones.
+Se eligen desde el panel "Apariencia" del header (o del menú en mobile), se guardan en `localStorage` y se
+aplican como `data-theme`, `data-text` y `data-motion` en `<html>`. Los colores de cada tema están en
+`src/index.css`; para sumar uno, agregalo ahí y en `src/theme/themes.ts`.
 
 ## Novedades de la v3
 
@@ -48,8 +50,9 @@ Los colores de cada tema están en `src/index.css` bajo `[data-theme="..."]`. El
 - Secciones nuevas: Sobre mí con contadores animados y línea de tiempo de experiencia y formación.
 - Proyecto destacado (GOMAHOGAR), filtros por categoría y tarjetas con inclinación 3D.
 - Modal de proyecto con navegación por teclado (← → Esc), swipe en mobile, miniaturas y pantalla completa.
-- Skills con cinta infinita y filtros; los colores se adaptan a cada tema.
+- Skills en cintas infinitas, una por categoría.
 - Formulario de contacto con validación en vivo, antispam (honeypot) y botón para copiar el email.
-- Temas persistentes y sin parpadeo al cargar; `prefers-reduced-motion` respetado.
+- Panel de apariencia con 7 temas, tamaño de texto y opción de reducir animaciones; sin parpadeo al cargar.
+- Diseño responsive revisado desde 260 px de ancho.
 - SEO: Open Graph con imagen, Twitter card y datos estructurados (JSON-LD).
 - Se quitaron `axios`, `notiflix` y `react-router-dom`.

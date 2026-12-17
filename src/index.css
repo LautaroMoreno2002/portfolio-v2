@@ -68,6 +68,51 @@
   color-scheme: dark;
 }
 
+[data-theme="bosque"] {
+  --bg-color: #0a120e;
+  --bg-elevated: #0e1813;
+  --card-bg: #122019;
+  --border-color: #213629;
+  --text-primary: #e7f2ea;
+  --text-secondary: #8fa898;
+  --accent-primary: #34d399;
+  --accent-secondary: #facc15;
+  --accent-rgb: 52 211 153;
+  --accent2-rgb: 250 204 21;
+  --shadow-color: 0 0 0;
+  color-scheme: dark;
+}
+
+[data-theme="atardecer"] {
+  --bg-color: #140c10;
+  --bg-elevated: #1a1015;
+  --card-bg: #22141b;
+  --border-color: #3a2430;
+  --text-primary: #fbeef2;
+  --text-secondary: #b4949f;
+  --accent-primary: #fb7185;
+  --accent-secondary: #fb923c;
+  --accent-rgb: 251 113 133;
+  --accent2-rgb: 251 146 60;
+  --shadow-color: 0 0 0;
+  color-scheme: dark;
+}
+
+[data-theme="claro"] {
+  --bg-color: #f8fafc;
+  --bg-elevated: #ffffff;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #5b6779;
+  --accent-primary: #2563eb;
+  --accent-secondary: #7c3aed;
+  --accent-rgb: 37 99 235;
+  --accent2-rgb: 124 58 237;
+  --shadow-color: 30 41 59;
+  color-scheme: light;
+}
+
 /* --- Tokens generales ---------------------------------------------------- */
 :root {
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -92,6 +137,9 @@
 }
 
 html {
+  /* Tipografía fluida: 15px en pantallas chicas, 16px desde ~480px */
+  font-size: clamp(15px, 13.4px + 0.5vw, 16px);
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
   -webkit-text-size-adjust: 100%;
@@ -103,12 +151,13 @@ body {
   background-color: var(--bg-color);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.4s ease, color 0.4s ease;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-wrap: break-word;
 }
 
 img {
@@ -320,6 +369,7 @@ p {
 /* --- Filtros tipo "pill" (Proyectos y Skills) --- */
 .filters {
   display: inline-flex;
+  max-width: 100%;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.25rem;
@@ -396,6 +446,23 @@ p {
   top: 1rem;
 }
 
+/* --- Preferencias del usuario (panel "Apariencia") ----------------------- */
+html[data-text="grande"] {
+  font-size: clamp(17px, 15.4px + 0.5vw, 18px);
+}
+
+html[data-motion="reducir"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="reducir"] *,
+html[data-motion="reducir"] *::before,
+html[data-motion="reducir"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -409,6 +476,18 @@ p {
   }
 }
 
+/* Los hijos de grillas y flex no deben forzar un ancho mayor a la pantalla */
+.hero-grid > *,
+.about-grid > *,
+.timelines > *,
+.featured > *,
+.contact-grid > *,
+.projects-grid > *,
+.pillars > *,
+.stats-grid > * {
+  min-width: 0;
+}
+
 @media (max-width: 768px) {
   .section {
     padding: 4.5rem 0;
@@ -416,21 +495,55 @@ p {
   :root {
     --header-h: 64px;
   }
+  .section-header {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 2.25rem;
+    text-align: center;
+  }
+  .section-eyebrow {
+    justify-content: center;
+  }
+  .section-eyebrow::after {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .section {
+    padding: 3.75rem 0;
+  }
+  .section-title {
+    font-size: 1.75rem;
+  }
+  .section-subtitle {
+    font-size: 0.97rem;
+  }
+  .btn {
+    padding: 0.8rem 1.15rem;
+    font-size: 0.9rem;
+  }
 }
 
 @media (max-width: 640px) {
   .filters {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .filters::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0;
+    border: none;
+    background: none;
   }
   .filter-btn {
-    flex-shrink: 0;
-    white-space: nowrap;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+  }
+  .filter-btn.active {
+    border-color: transparent;
   }
 }

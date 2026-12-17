@@ -22,7 +22,7 @@
 
 .stats-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
   gap: 1rem;
 }
 
@@ -55,6 +55,8 @@
 }
 
 .stat-label {
+  overflow-wrap: normal;
+  hyphens: auto;
   color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.4;
@@ -115,10 +117,22 @@
 }
 
 @media (max-width: 420px) {
+  .stats-grid {
+    gap: 0.7rem;
+  }
   .stat-value {
-    font-size: 2.1rem;
+    font-size: 1.9rem;
   }
   .stat-inner {
-    padding: 1.2rem;
+    padding: 1rem;
+  }
+  .stat-label {
+    font-size: 0.82rem;
+  }
+  .about-text p {
+    font-size: 1rem;
+  }
+  .pillar {
+    padding: 1.35rem;
   }
 }

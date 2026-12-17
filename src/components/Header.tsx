@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "../data/site";
 import { useScrollSpy, useBodyScrollLock } from "../hooks";
-import { useTheme } from "../theme/ThemeContext";
 import ThemeSwitcher from "./ThemeSwitcher";
+import ThemeSettings from "./ThemeSettings";
 import "./Header.css";
 
 const SECTION_IDS = NAV_ITEMS.map((n) => n.id);
@@ -13,7 +14,6 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const active = useScrollSpy(SECTION_IDS);
-  const { theme, setTheme, themes } = useTheme();
 
   // Barra de progreso de lectura
   const { scrollYProgress } = useScroll();
@@ -44,7 +44,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`header ${scrolled || isMenuOpen ? "header--scrolled" : ""}`}>
+    <header className={`header ${scrolled || isMenuOpen ? "header--scrolled" : ""} ${isMenuOpen ? "header--menu-open" : ""}`}>
       <div className="header-container">
         <a href="#inicio" className="logo-link" aria-label="Ir al inicio" onClick={() => setIsMenuOpen(false)}>
           <div className="logo" aria-hidden="true">
@@ -91,6 +91,7 @@ export default function Header() {
 
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
 
+      {createPortal(
       <AnimatePresence>
         {isMenuOpen && (
           <motion.nav
@@ -122,25 +123,14 @@ export default function Header() {
             </ul>
 
             <div className="mobile-theme-selector">
-              <span className="theme-selector-title">Tema</span>
-              <div className="theme-options-mobile">
-                {themes.map((t) => (
-                  <button
-                    key={t.id}
-                    className={`theme-option-mobile ${theme.id === t.id ? "active" : ""}`}
-                    onClick={() => setTheme(t.id)}
-                    aria-label={`Activar tema ${t.label}`}
-                    aria-pressed={theme.id === t.id}
-                  >
-                    <t.icon />
-                    <span>{t.label}</span>
-                  </button>
-                ))}
-              </div>
+              <span className="theme-selector-title">Apariencia</span>
+              <ThemeSettings />
             </div>
           </motion.nav>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body,
+      )}
     </header>
   );
 }

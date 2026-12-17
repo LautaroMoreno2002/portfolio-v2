@@ -9,6 +9,7 @@ import Projects from "./sections/Projects";
 import Skills from "./sections/Skills";
 import Contact from "./sections/Contact";
 import { NAV_ITEMS } from "./data/site";
+import { useTheme } from "./theme/ThemeContext";
 
 /**
  * La v3 es una single page con secciones. Para no romper los links de la v2
@@ -29,9 +30,10 @@ function useLegacyRoutes() {
 
 export default function App() {
   useLegacyRoutes();
+  const { motion } = useTheme();
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={motion === "reducir" ? "always" : "user"}>
       <a href="#contenido" className="skip-link">
         Saltar al contenido
       </a>

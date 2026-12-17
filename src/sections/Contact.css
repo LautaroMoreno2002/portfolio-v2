@@ -38,6 +38,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  flex: 1;
 }
 
 .contact-card-text a,
@@ -165,10 +166,12 @@
 
 .hp-field {
   position: absolute;
-  left: -9999px;
   width: 1px;
   height: 1px;
   opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
 }
 
 .form-error {
@@ -237,7 +240,43 @@
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
+  .contact-info {
+    text-align: center;
+  }
+  .contact-info .section-eyebrow {
+    justify-content: center;
+  }
+  .contact-info .section-eyebrow::after {
+    display: none;
+  }
+  .contact-card {
+    text-align: left;
+  }
+  .contact-socials {
+    justify-content: center;
+  }
   .form-wrapper {
     padding: 1.4rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .form-wrapper {
+    padding: 1.1rem;
+    border-radius: var(--radius-md);
+  }
+  .contact-card {
+    padding: 0.85rem;
+    gap: 0.75rem;
+  }
+  .contact-card-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .contact-card-text a {
+    font-size: 0.9rem;
+  }
+  .contact-socials .btn {
+    flex: 1;
   }
 }

@@ -83,8 +83,7 @@ export const skills: Skill[] = [
   { name: "Scrum / Kanban", icon: FiRepeat, color: null, category: "QA & Análisis" },
 ];
 
-export const SKILL_CATEGORIES: ("Todas" | SkillCategory)[] = [
-  "Todas",
+export const SKILL_CATEGORIES: SkillCategory[] = [
   "Frontend",
   "Backend",
   "Base de Datos",

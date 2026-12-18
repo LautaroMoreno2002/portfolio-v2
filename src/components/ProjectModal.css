@@ -16,14 +16,112 @@
   width: 100%;
   max-width: 1100px;
   height: min(720px, calc(100dvh - 3rem));
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
   background: var(--card-bg);
   box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.6);
+}
+
+.modal-body {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* --- Navegación entre proyectos --- */
+.modal-overlay.has-project-nav {
+  padding-inline: 5.5rem;
+}
+
+.project-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-nav.prev {
+  left: 1.25rem;
+}
+.project-nav.next {
+  right: 1.25rem;
+}
+
+.project-nav:hover,
+.project-nav:focus-visible {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+}
+.project-nav.prev:hover {
+  transform: translateY(-50%) translateX(-3px);
+}
+.project-nav.next:hover {
+  transform: translateY(-50%) translateX(3px);
+}
+
+/* Nombre del proyecto vecino, aparece debajo al pasar el mouse */
+.project-nav-label {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  width: max-content;
+  max-width: 170px;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.project-nav.prev .project-nav-label {
+  left: 0;
+}
+.project-nav.next .project-nav-label {
+  right: 0;
+  text-align: right;
+}
+.project-nav-label small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.project-nav:hover .project-nav-label,
+.project-nav:focus-visible .project-nav-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-position {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.6);
+  pointer-events: none;
 }
 
 .modal-close {
@@ -281,9 +379,34 @@
     padding: 0;
     align-items: flex-end;
   }
-  .modal-content {
+  .modal-overlay.has-project-nav {
+    padding-inline: 0;
+  }
+  /* En celular el modal sube desde abajo: las flechas van arriba, en el espacio libre */
+  .project-nav {
+    top: calc(4dvh - 20px);
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+    transform: none;
+  }
+  .project-nav.prev:hover,
+  .project-nav.next:hover {
+    transform: none;
+  }
+  .project-nav-label {
+    display: none;
+  }
+  .project-position {
+    top: calc(4dvh - 0.5em);
+    bottom: auto;
+  }
+  .modal-body {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
+    height: auto;
+  }
+  .modal-content {
     height: auto;
     max-height: 92dvh;
     overflow-y: auto;

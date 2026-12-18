@@ -106,6 +106,13 @@ export default function Projects() {
     [filter],
   );
 
+  // Orden en el que se navega dentro del modal: el destacado y después la grilla filtrada
+  const navList = useMemo(() => (featured ? [featured, ...rest] : rest), [featured, rest]);
+  const selectedIndex = selected ? navList.findIndex((p) => p.id === selected.id) : -1;
+  const canNavigate = selectedIndex !== -1 && navList.length > 1;
+  const prevProject = canNavigate ? navList[(selectedIndex - 1 + navList.length) % navList.length] : undefined;
+  const nextProject = canNavigate ? navList[(selectedIndex + 1) % navList.length] : undefined;
+
   const countFor = (f: Filter) =>
     projects.filter((p) => !p.featured && (f === "Todos" || p.category === f)).length;
 
@@ -166,7 +173,16 @@ export default function Projects() {
       </div>
 
       <AnimatePresence>
-        {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
+        {selected && (
+          <ProjectModal
+            project={selected}
+            prevProject={prevProject}
+            nextProject={nextProject}
+            position={canNavigate ? { current: selectedIndex + 1, total: navList.length } : undefined}
+            onNavigate={setSelected}
+            onClose={() => setSelected(null)}
+          />
+        )}
       </AnimatePresence>
     </section>
   );

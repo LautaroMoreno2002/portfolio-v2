@@ -61,6 +61,37 @@ export const projects: Project[] = [
     status: "En desarrollo",
   },
   {
+    id: "rutas-cursada",
+    title: "Rutas de Cursada — UNGS",
+    summary:
+      "Planificador de carrera para estudiantes de la UNGS: marcás lo que cursaste y arma caminos por semestre hasta el título.",
+    description:
+      "Aplicación web para planificar la cursada en la Universidad Nacional de General Sarmiento. Cada estudiante crea su cuenta, marca las materias que ya regularizó o aprobó e indica en qué horarios puede cursar. Con el plan de estudios, las correlativas y la oferta de comisiones, la app propone distintos caminos hasta el título, semestre por semestre y sin superposiciones. Los datos de las 31 carreras y de la oferta se obtienen con scraping del sitio y del PDF que publica la universidad. Es un proyecto académico, no oficial de la UNGS.",
+    highlights: [
+      "Planificador que combina correlativas, horarios, turnos y carga por semestre, y compara varios caminos posibles.",
+      "Árbol de correlativas interactivo, con % de avance y las materias que ya se pueden cursar.",
+      "Rutas propias editables, con grilla semanal y descarga en Excel.",
+      "Registro de notas con promedio y finales pendientes.",
+      "Oferta del semestre filtrable por materia, día y turno.",
+      "API REST con FastAPI, cuentas de usuario y tests automatizados.",
+    ],
+    imageUrls: [
+      "/projects/rutas-planificar.webp",
+      "/projects/rutas-avance.webp",
+      "/projects/rutas-mis-rutas.webp",
+      "/projects/rutas-notas.webp",
+      "/projects/rutas-oferta.webp",
+      "/projects/rutas-inicio.webp",
+      "/projects/rutas-login.webp",
+    ],
+    tags: ["Python", "FastAPI", "MySQL", "JavaScript", "SQLAlchemy", "BeautifulSoup", "HTML5", "CSS3"],
+    category: "Fullstack",
+    context: "Proyecto personal",
+    year: "2026",
+    liveUrl: "https://rutas-cursada.lautaro-moreno.com.ar/",
+    codeUrl: "https://github.com/LautaroMoreno2002/rutas-cursada",
+  },
+  {
     id: "shain-flow",
     title: "Shain Flow — Mirai HR Solutions",
     summary:
